@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forever & Always 💞</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Comic Sans MS', cursive;
+  background:linear-gradient(#ffdde1,#fff1f5);
+  text-align:center;
+  overflow:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.active{display:flex;}
+
+h1,h2{color:#d6336c;}
+p{color:#6a040f;font-size:18px;line-height:1.7;}
+
+input,button{
+  width:85%;
+  max-width:320px;
+  padding:14px;
+  margin:10px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+}
+button{background:#ff4d6d;color:white;}
+
+.buttons{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+#noBtn{background:#adb5bd;margin-top:10px;}
+
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:22px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0;}
+}
+
+.shake{animation:shake 0.8s infinite;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  25%{transform:translateX(-4px);}
+  50%{transform:translateX(4px);}
+}
+.pulse{animation:pulse 1.5s infinite;}
+@keyframes pulse{50%{transform:scale(1.08);}}
+
+/* night sky */
+.night{
+  background:radial-gradient(circle at top,#1b2a4e,#020111);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.night h1,.night p{color:white;}
+
+.star{
+  position:absolute;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.3;}
+  to{opacity:1;}
+}
+
+.moon{
+  position:absolute;
+  top:40px;
+  right:30px;
+  width:90px;
+  height:90px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 30px rgba(255,255,255,0.8);
+}
+
+.signature{
+  margin-top:30px;
+  font-size:22px;
+  font-style:italic;
+  color:#ffd6e0;
+}
+
+/* shooting star */
+.shooting-star{
+  position:absolute;
+  width:120px;
+  height:2px;
+  background:linear-gradient(90deg,white,transparent);
+  animation:shoot 1.2s linear forwards;
+}
+@keyframes shoot{
+  to{transform:translate(300px,300px);opacity:0;}
+}
+
+canvas{
+  position:fixed;
+  top:0;left:0;
+  pointer-events:none;
+}
+
+/* fallback music button */
+#soundBtn{
+  background:#ffffff30;
+  border:1px solid #fff;
+  margin-top:15px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<audio id="lofi" loop preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2023/03/07/audio_4c6b4c7c88.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 0 -->
+<div id="page0" class="page active">
+  <h1>💖 Someone Made This Just For You 💖</h1>
+  <p>
+    A quiet place filled with feelings,<br>
+    made only for one heart 💕
+  </p>
+  <input type="password" id="pass" placeholder="Enter the secret 💗">
+  <button onclick="unlock()">Unlock 💖</button>
+  <button id="soundBtn" onclick="forceMusic()">🔊 Tap if you don’t hear music</button>
+  <p id="msg"></p>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+  <h1>Hey Ashfiya 🌸</h1>
+  <p>
+    This isn’t random.<br>
+    It’s something I wanted you to feel 💗
+  </p>
+  <button onclick="nextPage(2)">Continue 💞</button>
+</div>
+
+<!-- PAGE 2 : VALENTINE -->
+<div id="page2" class="page">
+  <h1>💘 Ashfiya 💘</h1>
+
+  <p>
+    With you, even ordinary days feel special.<br>
+    You are my calm, my chaos,<br>
+    and my happiest thought 🥺
+  </p>
+
+  <h2 class="pulse">Will you be my Valentine?</h2>
+
+  <div class="buttons">
+    <button onclick="valentineYes()">YES 💕</button>
+    <button id="noBtn">NO 🙈</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h1 class="shake">Ashfiya 💍</h1>
+  <h2 class="pulse">Will you be mine forever?</h2>
+  <button onclick="foreverYes()">YES, FOREVER 💞</button>
+</div>
+
+<!-- FINAL -->
+<div id="page4" class="page night">
+  <div class="moon"></div>
+
+  <h1>Forever & Always 💞</h1>
+
+  <p style="max-width:600px;">
+    My dearest Ashfiya,<br><br>
+
+    This isn’t just a Valentine question.<br>
+    It’s a promise.<br><br>
+
+    A promise to choose you on happy days,<br>
+    on hard days, and on all the quiet days in between.<br><br>
+
+    To laugh with you, support you,<br>
+    protect your heart, and hold your hand<br>
+    through everything life brings us.<br><br>
+
+    If love is a journey,<br>
+    then you are the only destination I want.
+  </p>
+
+  <div class="signature">
+    Always yours,<br>
+    — Kartikk 💕
+  </div>
+</div>
+
+<script>
+const audio=document.getElementById("lofi");
+const soundBtn=document.getElementById("soundBtn");
+
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function unlock(){
+  if(pass.value==="27"){
+    if(navigator.vibrate) navigator.vibrate([300,150,300]);
+
+    audio.volume=0.6;
+    audio.play().catch(()=>soundBtn.style.display="block");
+
+    nextPage(1);
+  } else msg.innerHTML="Try again 💕";
+}
+
+function forceMusic(){
+  audio.play();
+  soundBtn.style.display="none";
+}
+
+function heartbeat(){
+  if(navigator.vibrate) navigator.vibrate([120,80,120,80,120]);
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",run);
+noBtn.addEventListener("touchstart",run);
+function run(){
+  noBtn.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*80-40}px)`;
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=3+Math.random()*3+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},350);
+
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+function firework(){
+  const x=Math.random()*canvas.width;
+  const y=Math.random()*canvas.height/2;
+  for(let i=0;i<40;i++){
+    ctx.fillStyle=`hsl(${Math.random()*360},100%,65%)`;
+    ctx.beginPath();
+    ctx.arc(x+Math.random()*120-60,y+Math.random()*120-60,3,0,Math.PI*2);
+    ctx.fill();
+  }
+  setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),600);
+}
+
+function valentineYes(){
+  heartbeat();
+  for(let i=0;i<5;i++) setTimeout(firework,i*400);
+  setTimeout(()=>nextPage(3),1000);
+}
+
+function foreverYes(){
+  heartbeat();
+  for(let i=0;i<7;i++) setTimeout(firework,i*350);
+  setTimeout(()=>{
+    nextPage(4);
+    createStars();
+    startShootingStars();
+  },1200);
+}
+
+function createStars(){
+  for(let i=0;i<80;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.width=s.style.height=Math.random()*3+1+"px";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    document.getElementById("page4").appendChild(s);
+  }
+}
+
+function startShootingStars(){
+  setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="shooting-star";
+    s.style.top=Math.random()*50+"vh";
+    s.style.left=Math.random()*50+"vw";
+    document.getElementById("page4").appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  },1800);
+}
+</script>
+
+</body>
+</html>
+
